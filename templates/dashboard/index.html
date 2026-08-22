@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | DevLife Hub{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header de Bienvenida -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-white tracking-tight">Panel de Control General</h1>
+            <p class="text-slate-400 text-sm mt-1">Gestión de sesiones de estudio, bitácora técnica y rendimiento.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-lg text-xs font-semibold">
+                {{ total_comandos }} Comandos Registrados
+            </span>
+        </div>
+    </div>
+
+    <!-- Grid de Métricas Rápidas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Módulo Estudio</span>
+            <h3 class="text-lg font-semibold text-white mt-1">Sesiones de Ramo</h3>
+            <p class="text-slate-400 text-xs mt-2">BackEnd &bull; Sistemas Operativos</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">Total semana: <strong class="text-white">0 hrs</strong></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">CheatSheet</span>
+            <h3 class="text-lg font-semibold text-white mt-1">Bitácora Técnica</h3>
+            <p class="text-slate-400 text-xs mt-2">Snippets y comandos clave</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">Total activos: <strong class="text-white">{{ total_comandos }}</strong></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Evaluaciones</span>
+            <h3 class="text-lg font-semibold text-white mt-1">Plataforma INACAP</h3>
+            <p class="text-slate-400 text-xs mt-2">Cuestionarios semanales</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-amber-400 font-medium">U1 Pendiente</div>
+        </div>
+    </div>
+
+    <!-- Listado Dinámico de Comandos -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-white">Comandos Recientes en Bitácora</h2>
+            <a href="/admin/dashboard/comandocheatsheet/add/" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg transition font-medium">
+                + Nuevo Comando
+            </a>
+        </div>
+
+        {% if comandos %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {% for c in comandos %}
+                <div class="bg-slate-950 border border-slate-800 rounded-lg p-4 flex flex-col justify-between hover:border-slate-700 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-white">{{ c.titulo }}</span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                                {{ c.get_categoria_display }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">{{ c.explicacion }}</p>
+                    </div>
+                    <div class="bg-slate-900 p-2 rounded border border-slate-800 font-mono text-xs text-emerald-400 flex items-center justify-between overflow-x-auto">
+                        <code>{{ c.comando }}</code>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-8 text-slate-500 text-sm">
+                No hay comandos registrados aún. Agregue el primero desde el botón superior o el panel de administración.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,12 +1,18 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+from .models import ComandoCheatSheet
 
 def home_view(request):
-    return HttpResponse("""
-        <main style="font-family: system-ui, sans-serif; padding: 2rem; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #1e293b;">DevLife Hub</h1>
-            <p style="color: #475569;">Sistema de control de estudio y bitácora técnica inicializado con éxito.</p>
-            <span style="background: #e2e8f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
-                Estado: Online (TI3V41)
-            </span>
-        </main>
-    """)
+    """
+    Obtiene los comandos guardados desde la base de datos
+    y los inyecta en el contexto de la plantilla.
+    """
+    # Consulta al ORM: SELECT * FROM dashboard_comandocheatsheet ORDER BY fecha_creacion DESC
+    comandos = ComandoCheatSheet.objects.all().order_by('-fecha_creacion')
+    total_comandos = comandos.count()
+
+    contexto = {
+        'comandos': comandos,
+        'total_comandos': total_comandos,
+    }
+
+    return render(request, 'dashboard/index.html', contexto)
