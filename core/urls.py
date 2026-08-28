@@ -1,8 +1,8 @@
 from django.contrib import admin
-from django.urls import path
-from dashboard.views import home_view
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', home_view, name='home'),
+    # Delegamos la raíz directamente a las URLs de la app dashboard
+    path('', include('dashboard.urls')),
 ]
