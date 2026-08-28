@@ -8,22 +8,25 @@
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-white tracking-tight">Panel de Control General</h1>
-            <p class="text-slate-400 text-sm mt-1">Gestión de sesiones de estudio, bitácora técnica y rendimiento.</p>
+            <p class="text-slate-400 text-sm mt-1">Control de rendimiento académico y bitácora técnica.</p>
         </div>
         <div class="flex items-center space-x-2">
             <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-lg text-xs font-semibold">
-                {{ total_comandos }} Comandos Registrados
+                {{ total_comandos }} Comandos
+            </span>
+            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg text-xs font-semibold">
+                {{ total_horas }} Horas Totales
             </span>
         </div>
     </div>
 
-    <!-- Grid de Métricas Rápidas -->
-<!-- Tarjeta: Módulo Estudio -->
+    <!-- Métricas Rápidas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
             <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Módulo Estudio</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Sesiones de Ramo</h3>
-                <p class="text-slate-400 text-xs mt-2">Registro de tiempo en ramos activos.</p>
+                <p class="text-slate-400 text-xs mt-2">BackEnd &bull; Sistemas Operativos</p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                 <span>Total: <strong class="text-white">{{ total_horas }} hrs</strong></span>
@@ -33,28 +36,84 @@
             </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">CheatSheet</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Bitácora Técnica</h3>
-            <p class="text-slate-400 text-xs mt-2">Snippets y comandos clave</p>
-            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">Total activos: <strong class="text-white">{{ total_comandos }}</strong></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">CheatSheet</span>
+                <h3 class="text-lg font-semibold text-white mt-1">Bitácora Técnica</h3>
+                <p class="text-slate-400 text-xs mt-2">Snippets y comandos clave</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Total activos: <strong class="text-white">{{ total_comandos }}</strong></span>
+                <a href="/admin/dashboard/comandocheatsheet/add/" class="text-emerald-400 hover:underline font-medium">
+                    + Añadir &rarr;
+                </a>
+            </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Evaluaciones</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Plataforma INACAP</h3>
-            <p class="text-slate-400 text-xs mt-2">Cuestionarios semanales</p>
-            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-amber-400 font-medium">U1 Pendiente</div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Evaluaciones</span>
+                <h3 class="text-lg font-semibold text-white mt-1">Plataforma INACAP</h3>
+                <p class="text-slate-400 text-xs mt-2">Cuestionarios acumulables</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span class="text-amber-400 font-medium">U1 Pendiente</span>
+                <span class="text-slate-500">Autoestudio</span>
+            </div>
         </div>
     </div>
 
-    <!-- Listado Dinámico de Comandos -->
+    <!-- Tabla: Historial de Sesiones de Estudio -->
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-white">Comandos Recientes en Bitácora</h2>
-            <a href="/admin/dashboard/comandocheatsheet/add/" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg transition font-medium">
-                + Nuevo Comando
+            <h2 class="text-lg font-bold text-white">Sesiones de Estudio Recientes</h2>
+            <a href="{% url 'dashboard:crear_sesion' %}" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg transition font-medium">
+                + Nueva Sesión
             </a>
+        </div>
+
+        {% if sesiones %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950/60 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                    <tr>
+                        <th class="py-3 px-4">Ramo</th>
+                        <th class="py-3 px-4">Fecha</th>
+                        <th class="py-3 px-4">Tema</th>
+                        <th class="py-3 px-4 text-right">Duración</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800">
+                    {% for s in sesiones %}
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="py-3 px-4 font-semibold text-white">
+                            {{ s.get_ramo_display }}
+                        </td>
+                        <td class="py-3 px-4 text-slate-400">
+                            {{ s.fecha|date:"d/m/Y" }}
+                        </td>
+                        <td class="py-3 px-4 text-slate-300">
+                            {{ s.tema_tratado }}
+                        </td>
+                        <td class="py-3 px-4 text-right font-mono text-indigo-400 font-semibold">
+                            {{ s.duracion_horas }} hrs
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-6 text-slate-500 text-sm">
+            No registra sesiones de estudio aún. Comience ingresando su primer bloque de estudio.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Tarjetas: Comandos en Bitácora -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-white">Comandos en Bitácora</h2>
         </div>
 
         {% if comandos %}
@@ -77,8 +136,8 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div class="text-center py-8 text-slate-500 text-sm">
-                No hay comandos registrados aún. Agregue el primero desde el botón superior o el panel de administración.
+            <div class="text-center py-6 text-slate-500 text-sm">
+                No hay comandos registrados.
             </div>
         {% endif %}
     </div>
