@@ -18,13 +18,18 @@
     </div>
 
     <!-- Grid de Métricas Rápidas -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Módulo Estudio</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Sesiones de Ramo</h3>
-            <p class="text-slate-400 text-xs mt-2">BackEnd &bull; Sistemas Operativos</p>
-            <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">Total semana: <strong class="text-white">0 hrs</strong></div>
-                Total acumulado: <strong class="text-white">{{ total_horas }} hrs</strong>
+<!-- Tarjeta: Módulo Estudio -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Módulo Estudio</span>
+                <h3 class="text-lg font-semibold text-white mt-1">Sesiones de Ramo</h3>
+                <p class="text-slate-400 text-xs mt-2">Registro de tiempo en ramos activos.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Total: <strong class="text-white">{{ total_horas }} hrs</strong></span>
+                <a href="{% url 'dashboard:crear_sesion' %}" class="text-indigo-400 hover:underline font-medium">
+                    + Registrar &rarr;
+                </a>
             </div>
         </div>
 
